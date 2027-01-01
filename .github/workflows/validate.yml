@@ -43,7 +43,7 @@ jobs:
         run: test -f script.js
 
       - name: Validate JavaScript syntax
-        run: node --check script.js
+        run: exit 1
 
   final-check:
     needs: [validate-html, validate-js]

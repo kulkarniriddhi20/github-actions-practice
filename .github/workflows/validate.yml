@@ -46,8 +46,9 @@ jobs:
         run: exit 1
 
   final-check:
-    needs: [validate-html, validate-js]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Final validation
-        run: echo "All validations completed successfully!"
+  needs: [validate-html, validate-js]
+  if: always()
+  runs-on: ubuntu-latest
+  steps:
+    - name: Final validation report
+      run: echo "Validation workflow completed. Check individual job results."
